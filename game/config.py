@@ -1,0 +1,47 @@
+import math
+import pygame
+from pygame.math import Vector2 as V2
+
+WINDOW = (1280, 720)
+FPS = 60
+STEP = 1 / 120  # фиксированный шаг физики
+FIELD = pygame.Rect(0, 0, 3200, 1800)
+
+HORSE_R = 26
+V_MAX = 420.0
+V_REVERSE = -90.0
+ACCEL = 380.0
+BRAKE = 700.0
+DRAG = 0.55
+R_MIN, R_MAX = 70.0, 420.0
+V_WALK = 60.0
+WALK_TURN = 0.8
+GRIP = 6.0
+
+# ULAK
+
+ULAK_R = 18.0
+ULAK_FRICTION = 1.6
+GRAVITY = 1200.0
+PICKUP_V_MIN, PICKUP_V_MAX = 80.0, 340.0
+PICKUP_REACH = 14.0
+PICKUP_CONE = math.cos(math.radians(75))
+CARRY_SPEED_MULT = 0.88
+PASS_SPEED = 520.0
+THROW_MIN, THROW_MAX = 380.0, 900.0
+CHARGE_TIME = 0.9
+
+# КЛИНЧ
+
+CLINCH_MAX = 3.0
+CLINCH_COOLDOWN = 1.2
+PRESS_POWER = 0.08
+CLINCH_DECAY = 0.35
+HIT_V = 350.0
+
+# MATCH
+
+KAZAN_R = 120
+GOAL_R = KAZAN_R * 0.6
+MATCH_TIME = 180.0
+TEAM_COLORS = (60, 120, 230), (225, 70, 60)
