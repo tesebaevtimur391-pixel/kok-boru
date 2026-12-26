@@ -3,6 +3,7 @@ from pygame.math import Vector2 as V2
 
 from game import config
 
+
 class Ulak:
     def __init__(self):
         self.pos = V2(config.FIELD.center)
@@ -52,17 +53,13 @@ class Ulak:
         self.state = "GROUND" if self.z == 0 and self.vz == 0 else "THROWN"
 
         # застрял у стенки — вернуть в центр
-        near_wall = (min(self.pos.x, config.FIELD.w - self.pos.x) < 70
-                     or min(self.pos.y, config.FIELD.h - self.pos.y) < 70)
+        near_wall = (
+            min(self.pos.x, config.FIELD.w - self.pos.x) < 70
+            or min(self.pos.y, config.FIELD.h - self.pos.y) < 70
+        )
         if self.state == "GROUND" and self.vel.length() == 0 and near_wall:
             self.idle += dt
             if self.idle > 4.0:
                 self.reset()
         else:
             self.idle = 0.0
-
-
-class Kazan:
-    def __init__(self, pos, owner_team):
-        self.pos = V2(pos)
-        self.owner = owner_team     # команда, которая этот казан защищает
